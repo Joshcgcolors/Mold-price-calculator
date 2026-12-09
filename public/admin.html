@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard – MoldQuote</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+  <!-- ── Login Screen ───────────────────────────────────────────────────── -->
+  <div id="loginScreen" class="login-wrap">
+    <div class="login-card">
+      <div class="login-logo">
+        <svg width="36" height="36" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="8" fill="#1a56db"/>
+          <path d="M8 24V8h4l4 8 4-8h4v16h-4V14l-4 7-4-7v10H8z" fill="white"/>
+        </svg>
+        <span>MoldQuote Admin</span>
+      </div>
+      <h2>Sign In</h2>
+      <div id="loginError" class="login-error" style="display:none"></div>
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="loginUsername" value="admin" autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPassword" autocomplete="current-password">
+      </div>
+      <button class="btn btn-primary full" id="loginBtn">Sign In</button>
+    </div>
+  </div>
+
+  <!-- ── Main App ────────────────────────────────────────────────────────── -->
+  <div id="app" style="display:none">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="8" fill="#1a56db"/>
+          <path d="M8 24V8h4l4 8 4-8h4v16h-4V14l-4 7-4-7v10H8z" fill="white"/>
+        </svg>
+        MoldQuote
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/></svg>
+          Dashboard
+        </a>
+        <a href="#" class="nav-item" data-view="quotes">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd"/></svg>
+          All Quotes
+        </a>
+        <a href="#" class="nav-item" data-view="pipeline">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM14 11a1 1 0 011 1v1h1a1 1 0 110 2h-1v1a1 1 0 11-2 0v-1h-1a1 1 0 110-2h1v-1a1 1 0 011-1z"/></svg>
+          Pipeline
+        </a>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="nav-item" id="logoutBtn">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 3a1 1 0 00-1 1v12a1 1 0 102 0V4a1 1 0 00-1-1zm10.293 9.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L14.586 9H7a1 1 0 100 2h7.586l-1.293 1.293z" clip-rule="evenodd"/></svg>
+          Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Dashboard view -->
+      <div id="viewDashboard" class="view active">
+        <div class="page-header">
+          <h1>Dashboard</h1>
+          <span id="weekBadge" class="badge-count"></span>
+        </div>
+        <div class="stats-grid" id="statsGrid"></div>
+        <div class="section-header">
+          <h2>Recent Submissions</h2>
+          <a href="#" class="link-btn" onclick="showView('quotes')">View all →</a>
+        </div>
+        <div id="recentTable"></div>
+      </div>
+
+      <!-- Quotes view -->
+      <div id="viewQuotes" class="view">
+        <div class="page-header">
+          <h1>All Quotes</h1>
+          <div class="header-actions">
+            <div class="search-box">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/></svg>
+              <input type="text" id="searchInput" placeholder="Search name, email, company…">
+            </div>
+            <select id="statusFilter">
+              <option value="">All Statuses</option>
+              <option value="new">New</option>
+              <option value="contacted">Contacted</option>
+              <option value="quoted">Quoted</option>
+              <option value="negotiating">Negotiating</option>
+              <option value="won">Won</option>
+              <option value="lost">Lost</option>
+            </select>
+            <button class="btn btn-outline" id="exportBtn">↓ Export CSV</button>
+          </div>
+        </div>
+        <div id="quotesTable"></div>
+        <div id="pagination" class="pagination"></div>
+      </div>
+
+      <!-- Pipeline view -->
+      <div id="viewPipeline" class="view">
+        <div class="page-header"><h1>Sales Pipeline</h1></div>
+        <div class="pipeline-board" id="pipelineBoard"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ── Quote Detail Modal ─────────────────────────────────────────────── -->
+  <div id="quoteModal" class="modal-backdrop" style="display:none" onclick="closeModal(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Quote Details</h2>
+        <button class="modal-close" onclick="document.getElementById('quoteModal').style.display='none'">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

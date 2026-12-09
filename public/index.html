@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mold Price Calculator – Get an Instant Quote</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/calculator.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="8" fill="#1a56db"/>
+          <path d="M8 24V8h4l4 8 4-8h4v16h-4V14l-4 7-4-7v10H8z" fill="white"/>
+        </svg>
+        <span>MoldQuote</span>
+      </div>
+      <nav>
+        <a href="#calculator">Calculator</a>
+        <a href="#how-it-works">How it Works</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <span class="badge">Free Instant Estimate</span>
+        <h1>Injection Mold Price Calculator</h1>
+        <p>Get an instant budgetary estimate for your injection mold tooling. Fill in your part details and receive a price range in seconds — no sign-up required.</p>
+        <div class="hero-stats">
+          <div class="stat"><strong>±20%</strong><span>accuracy vs real quotes</span></div>
+          <div class="stat"><strong>30 sec</strong><span>to get your estimate</span></div>
+          <div class="stat"><strong>$500–$50K</strong><span>typical mold range</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculator" class="calculator-section">
+    <div class="container">
+      <div class="calc-wrapper">
+        <!-- Progress bar -->
+        <div class="progress-bar">
+          <div class="progress-step active" data-step="1">
+            <div class="step-dot">1</div>
+            <span>Part Details</span>
+          </div>
+          <div class="progress-line"></div>
+          <div class="progress-step" data-step="2">
+            <div class="step-dot">2</div>
+            <span>Mold Specs</span>
+          </div>
+          <div class="progress-line"></div>
+          <div class="progress-step" data-step="3">
+            <div class="step-dot">3</div>
+            <span>Your Info</span>
+          </div>
+        </div>
+
+        <form id="calcForm" novalidate>
+          <!-- ── STEP 1: Part Details ── -->
+          <div class="form-step active" id="step1">
+            <h2>Part Dimensions & Material</h2>
+            <p class="step-desc">Enter the outer dimensions of your plastic part (not the mold).</p>
+
+            <div class="dimension-group">
+              <label class="group-label">Part Size (mm)</label>
+              <div class="dim-inputs">
+                <div class="dim-field">
+                  <input type="number" id="partL" name="partL" placeholder="150" min="8" max="600" required>
+                  <span class="dim-label">L — Length</span>
+                </div>
+                <div class="dim-sep">×</div>
+                <div class="dim-field">
+                  <input type="number" id="partW" name="partW" placeholder="100" min="8" max="600" required>
+                  <span class="dim-label">W — Width</span>
+                </div>
+                <div class="dim-sep">×</div>
+                <div class="dim-field">
+                  <input type="number" id="partH" name="partH" placeholder="30" min="4" max="400" required>
+                  <span class="dim-label">H — Height</span>
+                </div>
+              </div>
+              <p class="field-hint">Enter the smallest value you can fit in a 600×600 mm envelope. If smaller than 8 mm, enter 8.</p>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="partMaterial">Part Material (optional)</label>
+                <select id="partMaterial" name="partMaterial">
+                  <option value="">— Select material —</option>
+                  <option value="PP">PP – Polypropylene</option>
+                  <option value="ABS">ABS – Acrylonitrile Butadiene Styrene</option>
+                  <option value="PC">PC – Polycarbonate</option>
+                  <option value="Nylon">Nylon (PA6 / PA66)</option>
+                  <option value="POM">POM – Acetal / Delrin</option>
+                  <option value="TPE">TPE / TPU – Thermoplastic Elastomer</option>
+                  <option value="HDPE">HDPE – High Density Polyethylene</option>
+                  <option value="PET">PET – Polyethylene Terephthalate</option>
+                  <option value="PMMA">PMMA – Acrylic</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="annualQuantity">Annual Production Volume</label>
+                <select id="annualQuantity" name="annualQuantity">
+                  <option value="">— Select range —</option>
+                  <option value="prototype">Prototype / 1–50 pcs</option>
+                  <option value="low">Low volume: 50–1,000 pcs/yr</option>
+                  <option value="medium">Medium: 1,000–50,000 pcs/yr</option>
+                  <option value="high">High: 50,000–500,000 pcs/yr</option>
+                  <option value="mass">Mass production: 500,000+ pcs/yr</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Part Complexity</label>
+              <div class="complexity-grid">
+                <label class="complexity-card">
+                  <input type="radio" name="complexity" value="very_simple">
+                  <div class="card-body">
+                    <div class="card-icon">▭</div>
+                    <strong>Very Simple</strong>
+                    <p>Flat / box shape, no undercuts, 2-plate mold</p>
+                  </div>
+                </label>
+                <label class="complexity-card">
+                  <input type="radio" name="complexity" value="simple">
+                  <div class="card-body">
+                    <div class="card-icon">⬡</div>
+                    <strong>Simple</strong>
+                    <p>Basic ribs / bosses, 1–2 side features</p>
+                  </div>
+                </label>
+                <label class="complexity-card checked">
+                  <input type="radio" name="complexity" value="medium" checked>
+                  <div class="card-body">
+                    <div class="card-icon">⬟</div>
+                    <strong>Medium</strong>
+                    <p>Multiple ribs, some undercuts, threads</p>
+                  </div>
+                </label>
+                <label class="complexity-card">
+                  <input type="radio" name="complexity" value="complex">
+                  <div class="card-body">
+                    <div class="card-icon">❖</div>
+                    <strong>Complex</strong>
+                    <p>Many features, tight tolerances, lifters</p>
+                  </div>
+                </label>
+                <label class="complexity-card">
+                  <input type="radio" name="complexity" value="very_complex">
+                  <div class="card-body">
+                    <div class="card-icon">✦</div>
+                    <strong>Very Complex</strong>
+                    <p>Precision optics, medical, thin walls &lt;0.8mm</p>
+                  </div>
+                </label>
+              </div>
+              <p class="field-hint">Not sure? Pick 2 complexity levels and compare the ranges.</p>
+            </div>
+
+            <div class="step-nav">
+              <div></div>
+              <button type="button" class="btn btn-primary" onclick="goToStep(2)">Next: Mold Specs →</button>
+            </div>
+          </div>
+
+          <!-- ── STEP 2: Mold Specs ── -->
+          <div class="form-step" id="step2">
+            <h2>Mold Specifications</h2>
+            <p class="step-desc">These parameters directly affect tooling cost. If unsure, leave the defaults.</p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cavities">Number of Cavities</label>
+                <select id="cavities" name="cavities">
+                  <option value="1" selected>1 cavity (standard)</option>
+                  <option value="2">2 cavities</option>
+                  <option value="4">4 cavities</option>
+                  <option value="8">8 cavities</option>
+                  <option value="16">16 cavities (high volume)</option>
+                </select>
+                <p class="field-hint">More cavities = higher mold cost but lower unit cost.</p>
+              </div>
+              <div class="form-group">
+                <label for="sliders">Side Actions / Sliders</label>
+                <select id="sliders" name="sliders">
+                  <option value="none" selected>No sliders</option>
+                  <option value="one">1 side slider</option>
+                  <option value="two_plus">2 or more sliders</option>
+                </select>
+                <p class="field-hint">Sliders are needed for undercuts or side holes.</p>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="steelGrade">Mold Steel Grade</label>
+                <select id="steelGrade" name="steelGrade">
+                  <option value="P20" selected>P20 – General purpose (most common)</option>
+                  <option value="718H">718H – Improved pre-hardened</option>
+                  <option value="H13">H13 – High-temperature, long life</option>
+                  <option value="S136">S136 – Stainless / corrosion resistant</option>
+                </select>
+                <p class="field-hint">P20 is suitable for most consumer products up to ~500K shots.</p>
+              </div>
+              <div class="form-group">
+                <label for="surfaceFinish">Surface Finish</label>
+                <select id="surfaceFinish" name="surfaceFinish">
+                  <option value="standard" selected>Standard (SPI C1 / matte)</option>
+                  <option value="textured">Textured (EDT / leather grain)</option>
+                  <option value="polished">Mirror / optical polish</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="country">Manufacturing Country</label>
+              <div class="country-grid">
+                <label class="country-option">
+                  <input type="radio" name="country" value="china" checked>
+                  <span>🇨🇳 China</span>
+                </label>
+                <label class="country-option">
+                  <input type="radio" name="country" value="india">
+                  <span>🇮🇳 India</span>
+                </label>
+                <label class="country-option">
+                  <input type="radio" name="country" value="vietnam">
+                  <span>🇻🇳 Vietnam</span>
+                </label>
+                <label class="country-option">
+                  <input type="radio" name="country" value="usa">
+                  <span>🇺🇸 USA</span>
+                </label>
+                <label class="country-option">
+                  <input type="radio" name="country" value="europe">
+                  <span>🇪🇺 Europe</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Live estimate preview -->
+            <div class="estimate-preview" id="estimatePreview" style="display:none">
+              <div class="estimate-label">Live Estimate</div>
+              <div class="estimate-range">
+                <span id="previewMin">—</span>
+                <span class="range-sep">to</span>
+                <span id="previewMax">—</span>
+              </div>
+              <p class="estimate-note">Final quote may vary. Submit for a confirmed proposal.</p>
+            </div>
+
+            <div class="step-nav">
+              <button type="button" class="btn btn-ghost" onclick="goToStep(1)">← Back</button>
+              <button type="button" class="btn btn-primary" onclick="goToStep(3)">Next: Your Info →</button>
+            </div>
+          </div>
+
+          <!-- ── STEP 3: Contact Info ── -->
+          <div class="form-step" id="step3">
+            <h2>Get Your Detailed Quote</h2>
+            <p class="step-desc">We'll send a confirmed quotation and connect you with a specialist.</p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Full Name <span class="required">*</span></label>
+                <input type="text" id="name" name="name" placeholder="Jane Smith" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address <span class="required">*</span></label>
+                <input type="email" id="email" name="email" placeholder="jane@company.com" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="+1 555 000 1234">
+              </div>
+              <div class="form-group">
+                <label for="company">Company Name</label>
+                <input type="text" id="company" name="company" placeholder="Acme Corp">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="notes">Additional Notes</label>
+              <textarea id="notes" name="notes" rows="3" placeholder="Any specific requirements, tolerances, deadline, or questions…"></textarea>
+            </div>
+
+            <div class="step-nav">
+              <button type="button" class="btn btn-ghost" onclick="goToStep(2)">← Back</button>
+              <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">
+                <span class="btn-text">Get My Instant Quote</span>
+                <span class="btn-loading" style="display:none">Calculating…</span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- ── RESULT ── -->
+        <div id="resultPanel" class="result-panel" style="display:none">
+          <div class="result-icon">✓</div>
+          <h2>Your Instant Estimate</h2>
+          <div class="result-range">
+            <div class="price-box min">
+              <span class="price-label">From</span>
+              <span class="price-value" id="resultMin">—</span>
+            </div>
+            <div class="price-dash">—</div>
+            <div class="price-box max">
+              <span class="price-label">Up to</span>
+              <span class="price-value" id="resultMax">—</span>
+            </div>
+          </div>
+          <p class="result-disclaimer">
+            This is a budgetary estimate (±20–30% accuracy). Your details have been submitted and a specialist will follow up with a detailed proposal within 1 business day.
+          </p>
+          <div class="result-breakdown" id="resultBreakdown"></div>
+          <div class="result-actions">
+            <button class="btn btn-primary" onclick="resetCalc()">Calculate Another Part</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="how-section">
+    <div class="container">
+      <h2>How the Estimate Works</h2>
+      <div class="steps-grid">
+        <div class="how-step">
+          <div class="how-num">1</div>
+          <h3>Steel Weight</h3>
+          <p>We calculate the approximate mold block dimensions from your part size, then compute the weight using steel density (7.85 g/cm³).</p>
+        </div>
+        <div class="how-step">
+          <div class="how-num">2</div>
+          <h3>Material Cost</h3>
+          <p>Steel grade (P20 → S136) sets the material price per kg. This is the base of the calculation.</p>
+        </div>
+        <div class="how-step">
+          <div class="how-num">3</div>
+          <h3>Price Factor</h3>
+          <p>The mold sells for 2.5–10× the material cost, depending on complexity, number of cavities, sliders and surface finish.</p>
+        </div>
+        <div class="how-step">
+          <div class="how-num">4</div>
+          <h3>Country Adjustment</h3>
+          <p>Labor and overhead vary significantly by country. China is the baseline; USA and Europe are 5–6× higher.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2024 MoldQuote. Estimates are for budgetary purposes only. Actual prices may vary.</p>
+    </div>
+  </footer>
+
+  <script src="/js/calculator.js"></script>
+</body>
+</html>
